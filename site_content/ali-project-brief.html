@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kwik Fat Cut — Developer Brief for Ali Haider</title>
+<style>
+  body{font-family:Georgia,serif;background:#fff;color:#1a1a1a;max-width:860px;margin:40px auto;padding:0 30px;line-height:1.7;}
+  h1{font-size:1.9rem;border-bottom:3px solid #DAA520;padding-bottom:12px;margin-bottom:6px;}
+  h2{font-size:1.2rem;color:#2E6B3E;margin-top:2.5rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid #e0e0e0;padding-bottom:6px;}
+  h3{font-size:1rem;color:#1A0E08;margin-top:1.5rem;margin-bottom:4px;}
+  .meta{font-size:0.85rem;color:#666;margin-bottom:2rem;}
+  .badge{display:inline-block;background:#DAA520;color:#1A0E08;font-size:0.72rem;font-weight:bold;padding:2px 8px;border-radius:2px;letter-spacing:0.1em;margin-right:6px;text-transform:uppercase;}
+  .badge.green{background:#2E6B3E;color:#fff;}
+  .badge.red{background:#C1440E;color:#fff;}
+  ul{margin:8px 0 16px 20px;}
+  li{margin-bottom:6px;font-size:0.95rem;}
+  .milestone{background:#f9f5ea;border-left:4px solid #DAA520;padding:14px 18px;margin:12px 0;}
+  .milestone h3{margin-top:0;color:#1A0E08;}
+  .file-list{background:#f5f5f5;padding:12px 18px;font-family:monospace;font-size:0.82rem;line-height:1.9;column-count:2;column-gap:2rem;}
+  .rule{border:none;border-top:1px solid #ddd;margin:2rem 0;}
+  .sign{margin-top:3rem;padding-top:1.5rem;border-top:2px solid #DAA520;font-size:0.9rem;color:#444;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;}
+  td,th{border:1px solid #ddd;padding:8px 12px;font-size:0.88rem;text-align:left;}
+  th{background:#1A0E08;color:#FDF5E6;}
+  tr:nth-child(even){background:#fafafa;}
+  .priority-high{color:#C1440E;font-weight:bold;}
+  .priority-med{color:#DAA520;font-weight:bold;}
+  @media print{body{margin:20px;}.file-list{column-count:3;}}
+</style>
+</head>
+<body>
+
+<h1>Kwik Fat Cut — Developer Project Brief</h1>
+<p class="meta">
+  <strong>Prepared by:</strong> Man Rasta (Wilbert Blackwood) — Founder &amp; CEO, Kwik Fat Cut<br>
+  <strong>Prepared for:</strong> Ali Haider — Developer<br>
+  <strong>Date:</strong> July 12, 2026<br>
+  <strong>Domain:</strong> kwikfatcut.com &nbsp;|&nbsp; <strong>Hosting:</strong> Cloudflare Pages<br>
+  <strong>Platform:</strong> Static HTML (42 pages) — no CMS, no database
+</p>
+
+<h2>Project Overview</h2>
+<p>Kwik Fat Cut is a free, non-profit ancestral health education platform based in Kingston, Jamaica, founded January 1, 2014. The site is built entirely in static HTML — 42 pages, 2 images, 1 video file — deployed via Cloudflare Pages. The platform has no WordPress, no CMS, no server-side scripting.</p>
+<p>This brief covers all outstanding developer tasks in priority order, the complete file inventory for upload, and Google Search Console indexing requirements.</p>
+
+<h2>Priority Task List</h2>
+
+<div class="milestone">
+  <h3><span class="badge red">Priority 1</span> Logo Installation — All 6 Social Platforms</h3>
+  <p>The green circle Kwik Fat Cut logo must be installed as the profile image on all six platforms:</p>
+  <ul>
+    <li>YouTube</li>
+    <li>Instagram</li>
+    <li>Facebook</li>
+    <li>TikTok</li>
+    <li>Twitter / X</li>
+    <li>LinkedIn</li>
+  </ul>
+  <p><strong>Logo file:</strong> <code>kwik-logo.jpeg</code> — included in this package.</p>
+</div>
+
+<div class="milestone">
+  <h3><span class="badge red">Priority 2</span> Google Search Console — Full Indexing</h3>
+  <p>The sitemap.xml is included in this package. Ali's tasks:</p>
+  <ul>
+    <li>Submit <code>sitemap.xml</code> to Google Search Console at: <strong>search.google.com/search-console</strong></li>
+    <li>Request indexing for all 39 URLs listed in the sitemap</li>
+    <li>Confirm <code>robots.txt</code> is accessible at <code>kwikfatcut.com/robots.txt</code></li>
+    <li>Fix the 7 dead URLs currently in Google's index (pages that were removed or renamed — these need 301 redirects or removal requests in Search Console)</li>
+    <li>Confirm all 42 pages appear as indexed within 14 days and report back</li>
+  </ul>
+</div>
+
+<div class="milestone">
+  <h3><span class="badge green">Priority 3</span> Full Site Upload to Cloudflare Pages</h3>
+  <p>Upload all files in this package to Cloudflare Pages → kwik-fat-cut → New Deployment → Production. All files must be in one folder, uploaded as a folder (not individual files).</p>
+  <ul>
+    <li>42 HTML files</li>
+    <li>2 image files (.jpeg)</li>
+    <li>1 video file (.mp4) — <code>deidra-washing-locs.mp4</code></li>
+    <li>sitemap.xml</li>
+    <li>robots.txt</li>
+  </ul>
+  <p><strong>Critical:</strong> <code>index.html</code> must be present — it is the entry point Cloudflare uses to serve the homepage. Do not remove or rename it.</p>
+</div>
+
+<div class="milestone">
+  <h3><span class="badge green">Priority 4</span> Verify Video Playback — learn-water-vs-blood.html</h3>
+  <p>The page <code>learn-water-vs-blood.html</code> opens with a video embed pointing to <code>deidra-washing-locs.mp4</code>. Once both files are uploaded to Cloudflare in the same deployment, visit the live page and confirm the video loads and plays correctly. Report with screenshot.</p>
+</div>
+
+<div class="milestone">
+  <h3><span class="badge green">Priority 5</span> Glenn Bailey Photo — team.html</h3>
+  <p>A portrait photo of Glenn Bailey (Co-Founder, CFO) needs to be embedded into <code>team.html</code>. The photo will be supplied separately by Man Rasta. Once received, embed it in the same style as the Honey Ras family photo on the founder page — as a base64 inline image, not an external file reference.</p>
+</div>
+
+<hr class="rule">
+
+<h2>Brand Palette — Strictly Non-Negotiable</h2>
+<table>
+  <tr><th>Name</th><th>Hex</th><th>Use</th></tr>
+  <tr><td>Deep Brown</td><td>#1A0E08</td><td>Primary background</td></tr>
+  <tr><td>Ancestral Gold</td><td>#DAA520</td><td>Primary accent, headings, CTAs</td></tr>
+  <tr><td>Root Green</td><td>#2E6B3E</td><td>Secondary accent, tags</td></tr>
+  <tr><td>Fire Red</td><td>#C1440E</td><td>Highlights, alerts</td></tr>
+  <tr><td>Cream</td><td>#FDF5E6</td><td>Body text, light elements</td></tr>
+</table>
+<p><strong>Fonts:</strong> Cormorant Garamond (headings/display) + DM Sans 300 (body). No substitutions. No additions.</p>
+
+<hr class="rule">
+
+<h2>Complete File Inventory</h2>
+<p>All files listed below are included in this package. Upload everything — no file should be omitted.</p>
+
+<h3>HTML Pages (42)</h3>
+<div class="file-list">
+index.html<br>
+kwik-fat-cut-homepage.html<br>
+about.html<br>
+founder.html<br>
+team.html<br>
+our-roots.html<br>
+why-free.html<br>
+why-we-exist.html<br>
+support.html<br>
+thank-you.html<br>
+learn.html<br>
+foods-hub.html<br>
+learn-water.html<br>
+learn-blood.html<br>
+learn-water-vs-blood.html<br>
+learn-returning-to-real-food.html<br>
+learn-ancient-archive.html<br>
+learn-taino-diet.html<br>
+learn-west-african-food-traditions.html<br>
+learn-moorish-table.html<br>
+learn-nations-guide-health.html<br>
+learn-food-community.html<br>
+learn-living-longer.html<br>
+learn-movement-is-medicine.html<br>
+learn-stillness-is-medicine.html<br>
+learn-spirit-is-the-root.html<br>
+learn-mindful-eating.html<br>
+learn-oral-health.html<br>
+learn-ancient-oral-wisdom.html<br>
+learn-digestion-food-safety.html<br>
+learn-blood-cleansing-herbs.html<br>
+learn-family-tree.html<br>
+learn-family-tree-origin.html<br>
+learn-ackee.html<br>
+learn-garlic.html<br>
+learn-sweet-potato.html<br>
+learn-jamaican-foods-az.html<br>
+learn-option-meals.html<br>
+learn-straight-mixes.html<br>
+opian-meals.html<br>
+social-media-templates.html<br>
+kwik-fatcut-block-map.html<br>
+</div>
+
+<h3>Images &amp; Media (3)</h3>
+<div class="file-list">
+kwik-logo.jpeg<br>
+honey-ras-family.jpeg<br>
+deidra-washing-locs.mp4<br>
+</div>
+
+<h3>SEO Files (2)</h3>
+<div class="file-list">
+sitemap.xml<br>
+robots.txt<br>
+</div>
+
+<hr class="rule">
+
+<h2>Google Search Console — Indexing Instructions</h2>
+<ul>
+  <li>Log in at <strong>search.google.com/search-console</strong> using the Kwik Fat Cut Google account</li>
+  <li>Select property: <strong>kwikfatcut.com</strong></li>
+  <li>Go to <strong>Sitemaps</strong> → Add new sitemap → enter <code>sitemap.xml</code> → Submit</li>
+  <li>Go to <strong>URL Inspection</strong> → paste each page URL → Request Indexing (prioritise homepage, learn.html, foods-hub.html, support.html first)</li>
+  <li>Monitor <strong>Coverage</strong> report over 14 days — all pages should move from "Discovered" to "Indexed"</li>
+  <li>Report any crawl errors, redirect issues, or pages that fail to index</li>
+</ul>
+
+<hr class="rule">
+
+<h2>Reporting Requirements</h2>
+<p>After completing each milestone, please send a confirmation message including:</p>
+<ul>
+  <li><strong>Milestone 1 (Logos):</strong> Screenshot of each platform showing the logo installed</li>
+  <li><strong>Milestone 2 (Search Console):</strong> Screenshot of sitemap submitted and URL count accepted</li>
+  <li><strong>Milestone 3 (Upload):</strong> Screenshot of Cloudflare deployment success screen</li>
+  <li><strong>Milestone 4 (Video):</strong> Screenshot of live page with video playing</li>
+  <li><strong>Milestone 5 (Glenn photo):</strong> Screenshot of team.html with photo in place</li>
+</ul>
+
+<div class="sign">
+  <strong>Man Rasta (Wilbert Blackwood)</strong><br>
+  Founder &amp; CEO — Kwik Fat Cut<br>
+  Kingston, Jamaica 🇯🇲<br>
+  kwikfatcut.com<br>
+  <em>Education First. We row. You steer. A suh wi stay.</em>
+</div>
+
+</body>
+</html>
