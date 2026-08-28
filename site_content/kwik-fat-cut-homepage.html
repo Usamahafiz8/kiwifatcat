@@ -46,7 +46,7 @@
   }
 
   /* ── NAV ── */
-  nav {
+  body > nav:not([class]) {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.4rem 6vw;
@@ -81,7 +81,9 @@
     min-height: 100vh;
     display: flex; flex-direction: column;
     justify-content: flex-end;
-    padding: 0 6vw 8vh;
+    /* top padding clears the fixed nav so the hero can never slide under it
+       on short viewports; flex-end keeps the desktop framing unchanged */
+    padding: 7rem 6vw 8vh;
     position: relative; overflow: hidden;
   }
 
@@ -103,7 +105,7 @@
 
   .hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.4rem, 8vw, 7.5rem);
+    font-size: clamp(3rem, 8vw, 7.5rem);
     font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
     color: var(--cream);
     opacity: 0; animation: up 1s 0.2s ease forwards;
@@ -446,11 +448,24 @@
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
+  /* ── BODY IDENTITY ── */
+  .identity {
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 6rem; align-items: start; max-width: 1200px;
+  }
+  .identity-left { position: sticky; top: 110px; }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    .mission, .why-free, .download { grid-template-columns: 1fr; gap: 3.5rem; }
-    .mission-left, .wf-left { position: static; }
+    .mission, .why-free, .download, .identity { grid-template-columns: 1fr; gap: 3.5rem; }
+    .mission-left, .wf-left, .identity-left { position: static; }
     .nav-links a:not(.nav-btn) { display: none; }
+  }
+
+  /* below this width the designed 3-line break no longer fits, so let the
+     headline wrap naturally instead of stranding fragments on their own line */
+  @media (max-width: 680px) {
+    .hero h1 br { display: none; }
   }
 
   @media (max-width: 540px) {
@@ -502,7 +517,7 @@
     <p class="hero-eyebrow">Start Free. Learn First.</p>
     <h1>
       Understand<br>
-      what you eat —<br>
+      what you eat&nbsp;—<br>
       and <em>why it matters.</em>
     </h1>
     <p class="hero-sub">
@@ -678,8 +693,8 @@
 
 <!-- BODY IDENTITY -->
 <section style="padding:7rem 6vw;background:linear-gradient(to bottom,transparent,rgba(46,107,62,0.04),transparent);">
-  <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:6rem;align-items:start;max-width:1200px;" class="reveal">
-    <div style="position:sticky;top:110px;">
+  <div class="identity reveal">
+    <div class="identity-left">
       <p style="font-size:0.66rem;letter-spacing:0.32em;text-transform:uppercase;color:#C1440E;font-weight:500;margin-bottom:1rem;">What Sets Us Apart</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.15;color:#FDF5E6;">Your body<br>identity is<br><em style="font-style:italic;color:#DAA520;">limitless.</em></h2>
       <p style="margin-top:1.4rem;font-size:0.9rem;line-height:1.9;color:rgba(253,245,230,0.6);">Unlike traditional programmes with fixed plans or subscriptions, Kwik Fat Cut fosters a personalised, self-aware approach — encouraging you to tailor your health journey to your unique needs and goals.</p>
